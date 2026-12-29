@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>现代汉语 · 背诵思维导图与五大题型自测题库</title>
+  <meta name="description" content="现汉复习提纲红蓝分级整合，6单元聚焦导图与6章全量脑图双视图、挖空/遮盖背诵、五大题型57题在线自测与模拟考场。">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-seal" aria-hidden="true">现汉</div>
+        <div class="brand-text">
+          <h1>现代汉语 · 背诵脑图与自测题库</h1>
+          <p>红蓝分级 · 6单元聚焦 &amp; 6章全量 · 5大题型57题双向自测</p>
+        </div>
+      </div>
+
+      <nav class="main-nav" aria-label="主导航">
+        <button class="nav-tab active" data-view="mindmap">🗺️ 背诵思维导图</button>
+        <button class="nav-tab" data-view="quiz">📝 五大题型自测</button>
+        <button class="nav-tab" data-view="exam">⏱️ 模拟考场</button>
+        <button class="nav-tab" data-view="dashboard">
+          📊 进度与错题本
+          <span id="nav-wrong-badge" class="nav-badge hidden" title="当前错题本待巩固题数">0</span>
+        </button>
+      </nav>
+
+      <div class="topbar-actions">
+        
+        <button id="btn-share" class="ghost-btn" title="复制当前站点网址分享给同学">🔗 分享网址</button>
+        <button id="btn-theme" class="icon-btn" title="切换浅色/护眼深色模式">🌙</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <!-- ==================== 视图一：交互式背诵思维导图 ==================== -->
+    <section id="view-mindmap" class="view-panel active">
+      <div id="return-quiz-banner" class="return-banner card hidden">
+        <span id="return-quiz-label">已定位到相关导图知识点，复习完可一键返回继续作答</span>
+        <button id="btn-return-quiz" class="primary-btn">← 返回继续答题</button>
+      </div>
+
+      <div class="toolbar card">
+        <div class="toolbar-row">
+          <div class="segmented" role="group" aria-label="导图视图模式">
+            <button class="mm-mode-btn active" data-mode="focus">🎯 6单元聚焦</button>
+            <button class="mm-mode-btn" data-mode="outline">🎴 6章全量细目</button>
+            <button class="mm-mode-btn" data-mode="tree">🌿 可视化脑图树</button>
+          </div>
+
+          <div class="priority-group" role="group" aria-label="重点分级筛选">
+            <button class="priority-pill active" data-level="all">全部考点</button>
+            <button class="priority-pill red" data-level="red">🔴 红色重点</button>
+            <button class="priority-pill mixed" data-level="red-blue">🟣 红+蓝核心</button>
+            <button class="priority-pill blue" data-level="blue">🔵 蓝色次重点</button>
+          </div>
+
+          <div class="memory-toggle-group">
+            <button id="btn-cloak-toggle" class="action-btn cloak-btn" title="隐藏核心关键词，点击逐个揭晓自测记忆">
+              👁️ 关键词挖空
+            </button>
+            <button id="btn-cover-toggle" class="ghost-btn" title="整条遮盖答案区，按问题/小标题复述背诵">
+              🙈 整条遮盖背诵
+            </button>
+          </div>
+        </div>
+
+        <div class="toolbar-row secondary">
+          <select id="mm-chapter-select" class="select-input" aria-label="按章节筛选">
+            <option value="all">全部 6 大章节</option>
+          </select>
+
+          <div class="search-box">
+            <span class="search-icon">🔍</span>
+            <input type="search" id="mm-search" placeholder="搜索知识点、语音、词汇、语法（如：音素、词类、句法成分）…">
+          </div>
+
+          <div class="toolbar-mini-actions">
+            <button id="btn-expand-all" class="ghost-btn">展开全部</button>
+            <button id="btn-collapse-all" class="ghost-btn">收起全部</button>
+            <button id="btn-export-md" class="ghost-btn" title="下载 Markdown 大纲（可导入 XMind / Markmap）">⬇️ 导出MD</button>
+            
+          </div>
+        </div>
+
+        <div class="legend-strip">
+          <span><i class="dot-legend red"></i> <strong>红色重点</strong>：原文档红字必背核心（考前突击首选）</span>
+          <span><i class="dot-legend blue"></i> <strong>蓝色次重点</strong>：原文档蓝字高频辨析与实战</span>
+          <span><i class="dot-legend normal"></i> <strong>专题/脉络</strong>：本课体系完整梳理（绪论与语音、文字、词汇、语法、修辞五章）</span>
+          <span class="mm-progress-pill" id="mm-progress-text">背诵打卡：0 / 0</span>
+        </div>
+      </div>
+
+      <div id="mindmap-container"></div>
+    </section>
+
+    <!-- ==================== 视图二：五大题型自测题库 ==================== -->
+    <section id="view-quiz" class="view-panel">
+      <div class="quiz-types-wrap card">
+        <div class="section-head">
+          <div>
+            <h2>五大题型专项自测</h2>
+            <p class="muted">严格对标复习提纲红蓝分级，支持客观题自动判分、简答/材料题采分点自评与一键回看导图</p>
+          </div>
+          <div class="segmented">
+            <button class="quiz-view-btn active" data-qview="single">📄 逐题精刷</button>
+            <button class="quiz-view-btn" data-qview="list">📑 整页卷面</button>
+          </div>
+        </div>
+        <div id="quiz-type-grid" class="type-grid"></div>
+      </div>
+
+      <div class="quiz-filter-bar card">
+        <select id="quiz-unit-filter" class="select-input" aria-label="按6单元导图筛选">
+          <option value="all">全部 6 单元导图</option>
+        </select>
+        <select id="quiz-priority-filter" class="select-input" aria-label="按重点级别筛选">
+          <option value="all">全部重点级别</option>
+          <option value="red">🔴 仅看红色核心重点题</option>
+          <option value="red-blue">🟣 红+蓝核心重点题</option>
+          <option value="blue">🔵 仅看蓝色次重点题</option>
+        </select>
+        <select id="quiz-chapter-filter" class="select-input" aria-label="按章节筛选">
+          <option value="all">全部章节</option>
+        </select>
+        <select id="quiz-status-filter" class="select-input" aria-label="按答题状态筛选">
+          <option value="all">全部状态</option>
+          <option value="todo">未做题目</option>
+          <option value="wrong">仅看错题/待巩固</option>
+          <option value="starred">已收藏题目</option>
+        </select>
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input type="search" id="quiz-search" placeholder="搜索题干关键词…">
+        </div>
+        <button id="btn-reset-quiz-filter" class="ghost-btn" title="重置全部筛选条件">↺ 重置</button>
+        <button id="btn-shuffle-quiz" class="ghost-btn" title="打乱当前题目顺序">🔀 随机乱序</button>
+      </div>
+
+      <div id="quiz-stage"></div>
+    </section>
+
+    <!-- ==================== 视图三：全真模拟考场 ==================== -->
+    <section id="view-exam" class="view-panel">
+      <div id="exam-setup" class="card exam-setup-card">
+        <div class="exam-hero">
+          <span class="badge-red">仿真自测</span>
+          <h2>现汉全真模拟考场</h2>
+          <p>自动融合五大题型（单选、多选、判断、简答、材料分析），考前限时实战检验！</p>
+        </div>
+
+        <div class="exam-presets">
+          <div class="preset-card" data-preset="full">
+            <h3>📜 标准综合仿真卷</h3>
+            <p>涵盖五大题型（单选7+多选5+判断5+简答3+材料2），共 22 题 · 限时 45 分钟，红色重点优先抽题。</p>
+            <button class="primary-btn start-exam-btn" data-preset="full">开始标准模拟</button>
+          </div>
+          <div class="preset-card" data-preset="redblue">
+            <h3>🔥 红色重点冲刺卷</h3>
+            <p>精选🔴红色核心重点题（单选6+多选4+判断4+简答2+材料2），共 18 题 · 限时 35 分钟。</p>
+            <button class="primary-btn red-btn start-exam-btn" data-preset="redblue">开始重点冲刺</button>
+          </div>
+          <div class="preset-card" data-preset="nine">
+            <h3>🎯 五题精华小测</h3>
+            <p>五大题型各随机抽 1 题（共 5 题 · 限时 15 分钟），碎片时间快速过一轮。</p>
+            <button class="primary-btn purple-btn start-exam-btn" data-preset="nine">开始五题小测</button>
+          </div>
+          <div class="preset-card" data-preset="quick">
+            <h3>⚡ 客观题极速摸底</h3>
+            <p>随机抽取单选8 + 多选6 + 判断6 共 20 题 · 限时 15 分钟，全自动秒出分。</p>
+            <button class="primary-btn blue-btn start-exam-btn" data-preset="quick">开始极速摸底</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="exam-active" class="hidden">
+        <div class="exam-bar card">
+          <div class="exam-meta">
+            <strong id="exam-title-label">模拟试卷</strong>
+            <span id="exam-count-label" class="muted">0 / 0</span>
+          </div>
+          <div class="exam-timer-wrap">
+            <span>剩余时间：</span>
+            <strong id="exam-timer">45:00</strong>
+          </div>
+          <div class="exam-bar-actions">
+            <button id="btn-submit-exam" class="primary-btn red-btn">交卷并评分</button>
+            <button id="btn-quit-exam" class="ghost-btn">退出考场</button>
+          </div>
+        </div>
+        <div id="exam-questions-list"></div>
+      </div>
+
+      <div id="exam-result" class="hidden"></div>
+    </section>
+
+    <!-- ==================== 视图四：进度看板与错题本 ==================== -->
+    <section id="view-dashboard" class="view-panel">
+      <div id="dash-summary" class="stats-grid"></div>
+
+      <div class="dash-two-col">
+        <div class="card">
+          <div class="section-head">
+            <h3>五大题型掌握情况</h3>
+          </div>
+          <div id="dash-type-bars" class="bar-list"></div>
+        </div>
+
+        <div class="card">
+          <div class="section-head">
+            <h3>数据备份与学习进度</h3>
+          </div>
+          <p class="muted">所有背诵打卡、答题记录与错题本均保存在当前浏览器。你可以随时导出 JSON 备份，导入时会校验科目、不会串科覆盖。</p>
+          <div class="backup-actions">
+            
+            
+            <button id="btn-export-progress" class="ghost-btn">💾 导出学习进度 (JSON)</button>
+            <label class="ghost-btn file-label">
+              📂 导入进度
+              <input type="file" id="input-import-progress" accept=".json" hidden>
+            </label>
+            <button id="btn-reset-progress" class="ghost-btn danger-text">🗑️ 清空本地记录</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-head">
+          <div>
+            <h3>📌 错题本与待巩固清单</h3>
+            <p class="muted">答错的客观题和自评标记“待巩固”的主观题均会自动归集于此，<strong>重新答对或改为“已掌握”后将自动移出</strong>。</p>
+          </div>
+          <button id="btn-practice-wrong" class="primary-btn">立刻重刷错题</button>
+        </div>
+        <div id="dash-wrong-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p>根据《现代汉语复习提纲》整合 · 练习记录仅保存在当前浏览器（本科目独立存储）</p>
+    <details class="footer-notes">
+      <summary>整理说明</summary>
+      <p>
+        本站按《现代汉语复习提纲》整理：6 单元聚焦导图与 6 章全量脑图双视图互补，依次为绪论、第一章语音、第二章文字、第三章词汇、第四章语法、第五章修辞。题库共 57 题、五大题型：单选 18、多选 12、判断 12、简答 9、材料分析 6，57 道题均为红色重点；全量脑图条目红 38 条、蓝 17 条。
+      </p>
+    </details>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="./data-xiandai/mindmap.js"></script>
+  <script src="./data-xiandai/focus-maps.js"></script>
+  <script src="./data-xiandai/questions.js"></script>
+  
+  
+  <script src="./app-xiandai.js?v=20261229tplfix2"></script>
+</body>
+</html>
